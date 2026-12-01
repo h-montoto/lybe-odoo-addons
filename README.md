@@ -22,6 +22,7 @@ Available addons
 ----------------
 addon | version | maintainers | summary
 --- | --- | --- | ---
+[account_invoice_merge_subscription_oca](account_invoice_merge_subscription_oca/) | 18.0.1.0.0 |  | Keep the subscription link when merging draft invoices
 [account_move_invoice_origin_editable](account_move_invoice_origin_editable/) | 18.0.1.0.0 |  | Exposes invoice origin field and allows linking sale orders manually
 [ai_invoice_digitization](ai_invoice_digitization/) | 18.0.1.0.0 |  | Extracts vendor bill data from PDFs using AI, including line items
 [project_timeline_milestone](project_timeline_milestone/) | 18.0.1.0.0 |  | Show project milestones on the task timeline
