@@ -1,5 +1,12 @@
+import base64
+from unittest.mock import patch
+
+import requests
+
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
+
+from ..services.ai_client import AIProviderError
 
 
 @tagged("post_install", "-at_install")
@@ -112,3 +119,48 @@ class TestAccountMoveAIDigitization(TransactionCase):
             },
         )
         self.assertEqual(move.move_type, "in_invoice")
+
+    def test_action_ai_digitize_propagates_provider_error_with_details(self):
+        """El fallo del proveedor llega al usuario como AIProviderError: Odoo lo
+        muestra en la ventana de error con el detalle completo y copiable."""
+        self.env["ir.config_parameter"].sudo().set_param(
+            "ai_invoice.provider", "gemini"
+        )
+        self.env["ir.config_parameter"].sudo().set_param(
+            "ai_invoice.api_key", "test-api-key-123"
+        )
+        self.env["ir.config_parameter"].sudo().set_param(
+            "ai_invoice.model", "gemini-flash-lite-latest"
+        )
+        self.env["ir.attachment"].create(
+            {
+                "name": "invoice.pdf",
+                "res_model": "account.move",
+                "res_id": self.move.id,
+                "mimetype": "application/pdf",
+                "datas": base64.b64encode(b"%PDF-1.4 fake"),
+            }
+        )
+        response = requests.Response()
+        response.status_code = 400
+        response.reason = "Bad Request"
+        response._content = b'{"error": {"message": "API key not valid."}}'
+        ai_client_module = "odoo.addons.ai_invoice_digitization.services.ai_client"
+        extractor = (
+            "odoo.addons.ai_invoice_digitization.models.account_move."
+            "PdfTextExtractor.extract"
+        )
+
+        with (
+            patch(extractor, return_value="invoice text"),
+            patch(f"{ai_client_module}.requests.post", return_value=response),
+            self.assertLogs(ai_client_module, "ERROR"),
+            self.assertLogs(
+                "odoo.addons.ai_invoice_digitization.models.account_move", "ERROR"
+            ),
+            self.assertRaises(AIProviderError) as ctx,
+        ):
+            self.move.action_ai_digitize()
+
+        self.assertIn("API key not valid.", str(ctx.exception))
+        self.assertIn("400 Bad Request", str(ctx.exception))
