@@ -4,7 +4,7 @@
     "name": "Account Promissory Note Discount",
     "summary": "Customer promissory notes: portfolio, bank discount, maturity and "
     "unpaid notes",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "author": "LyBe Creators, Odoo Community Association (OCA)",
     "website": "https://github.com/h-montoto/lybe-odoo-addons",
     "category": "Accounting/Accounting",

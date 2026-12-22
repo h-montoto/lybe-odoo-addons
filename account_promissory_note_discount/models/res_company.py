@@ -50,6 +50,15 @@ class ResCompany(models.Model):
         if any(company.promissory_note_grace_days < 0 for company in self):
             raise ValidationError(self.env._("The grace days cannot be negative."))
 
+    def _get_promissory_note_grace_days(self, note_type):
+        """Grace days of a type of note, for modules that add their own types."""
+        self.ensure_one()
+        return self.promissory_note_grace_days
+
+    def _get_promissory_note_type_account(self, field_name, note_type):
+        """Account of a type of note, for modules that add their own types."""
+        return self._get_promissory_note_setting(field_name)
+
     def _get_promissory_note_setting(self, field_name):
         """Return a setting of the company, or explain which one is missing."""
         self.ensure_one()

@@ -8,7 +8,11 @@
         <field name="arch" type="xml">
             <field name="payment_date" position="after">
                 <field name="is_promissory_note" invisible="1" />
-                <field name="promissory_note_number" invisible="not is_promissory_note" />
+                <field name="promissory_note_type" invisible="1" />
+                <field
+                    name="promissory_note_number"
+                    invisible="promissory_note_type != 'promissory_note'"
+                />
                 <field
                     name="promissory_note_date_due"
                     string="Due Date"
