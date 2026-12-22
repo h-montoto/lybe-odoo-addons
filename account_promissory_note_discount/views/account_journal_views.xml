@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 LyBe Creators - Hugo Montoto <hugo.montoto@gmail.com>
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="view_account_journal_form" model="ir.ui.view">
+        <field name="model">account.journal</field>
+        <field name="inherit_id" ref="account.view_account_journal_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='bank_account']/group" position="inside">
+                <group
+                    name="promissory_notes"
+                    string="Promissory Notes"
+                    invisible="type not in ('bank', 'cash')"
+                    groups="account.group_account_readonly"
+                >
+                    <field name="is_promissory_note_journal" />
+                    <field
+                        name="promissory_note_debt_account_id"
+                        invisible="type != 'bank' or is_promissory_note_journal"
+                        options="{'no_quick_create': True}"
+                    />
+                    <field
+                        name="promissory_note_bridge_account_id"
+                        invisible="type != 'bank' or is_promissory_note_journal"
+                        domain="['|', ('reconcile', '=', True), ('id', '=', default_account_id)]"
+                        options="{'no_quick_create': True}"
+                    />
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

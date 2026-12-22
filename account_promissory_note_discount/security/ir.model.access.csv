@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_promissory_note_invoice,account.promissory.note invoice,model_account_promissory_note,account.group_account_invoice,1,1,1,1
+access_promissory_note_readonly,account.promissory.note readonly,model_account_promissory_note,account.group_account_readonly,1,0,0,0
+access_promissory_note_discount_invoice,account.promissory.note.discount invoice,model_account_promissory_note_discount,account.group_account_invoice,1,1,1,1
+access_promissory_note_discount_readonly,account.promissory.note.discount readonly,model_account_promissory_note_discount,account.group_account_readonly,1,0,0,0
+access_promissory_note_collect,account.promissory.note.collect,model_account_promissory_note_collect,account.group_account_invoice,1,1,1,1
+access_promissory_note_return,account.promissory.note.return,model_account_promissory_note_return,account.group_account_invoice,1,1,1,1

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 LyBe Creators - Hugo Montoto <hugo.montoto@gmail.com>
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="view_account_payment_register_form" model="ir.ui.view">
+        <field name="model">account.payment.register</field>
+        <field name="inherit_id" ref="account.view_account_payment_register_form" />
+        <field name="arch" type="xml">
+            <field name="payment_date" position="after">
+                <field name="is_promissory_note" invisible="1" />
+                <field name="promissory_note_number" invisible="not is_promissory_note" />
+                <field
+                    name="promissory_note_date_due"
+                    string="Due Date"
+                    invisible="not is_promissory_note"
+                    required="is_promissory_note"
+                />
+            </field>
+        </field>
+    </record>
+</odoo>

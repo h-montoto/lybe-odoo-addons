@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 LyBe Creators - Hugo Montoto <hugo.montoto@gmail.com>
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <block id="pay_invoice_online_setting_container" position="after">
+                <block title="Promissory Notes" id="promissory_notes">
+                    <setting
+                        id="promissory_note_accounts"
+                        string="Accounts"
+                        help="The debt and the bridge account of each bank are set in its journal."
+                        company_dependent="1"
+                    >
+                        <div class="content-group">
+                            <div class="row mt8">
+                                <label for="promissory_note_journal_id" string="Journal" class="col-lg-5 o_light_label" />
+                                <field name="promissory_note_journal_id" />
+                            </div>
+                            <div class="row mt8">
+                                <label for="promissory_note_portfolio_account_id" string="In portfolio" class="col-lg-5 o_light_label" />
+                                <field name="promissory_note_portfolio_account_id" />
+                            </div>
+                            <div class="row mt8">
+                                <label for="promissory_note_discounted_account_id" string="Discounted" class="col-lg-5 o_light_label" />
+                                <field name="promissory_note_discounted_account_id" />
+                            </div>
+                            <div class="row mt8">
+                                <label for="promissory_note_unpaid_account_id" string="Unpaid" class="col-lg-5 o_light_label" />
+                                <field name="promissory_note_unpaid_account_id" />
+                            </div>
+                            <div class="row mt8">
+                                <label for="promissory_note_interest_account_id" string="Interest" class="col-lg-5 o_light_label" />
+                                <field name="promissory_note_interest_account_id" />
+                            </div>
+                            <div class="row mt8">
+                                <label for="promissory_note_commission_account_id" string="Commissions and fees" class="col-lg-5 o_light_label" />
+                                <field name="promissory_note_commission_account_id" />
+                            </div>
+                        </div>
+                    </setting>
+                    <setting
+                        id="promissory_note_grace"
+                        string="Grace days"
+                        help="Days after the due date before a discounted note is considered collected."
+                        company_dependent="1"
+                    >
+                        <field name="promissory_note_grace_days" />
+                    </setting>
+                    <setting
+                        id="promissory_note_fees"
+                        string="Return fees"
+                        help="Product used to invoice the return fees to the customer."
+                        company_dependent="1"
+                    >
+                        <field name="promissory_note_fee_product_id" />
+                    </setting>
+                </block>
+            </block>
+        </field>
+    </record>
+</odoo>
