@@ -13,6 +13,7 @@
                 <field name="settlement_error" column_invisible="True" />
                 <field name="currency_id" column_invisible="True" />
                 <field name="name" />
+                <field name="note_type" optional="hide" />
                 <field name="partner_id" />
                 <field name="date_received" optional="hide" />
                 <field name="date_due" />
@@ -101,6 +102,7 @@
                     </div>
                     <group>
                         <group>
+                            <field name="note_type" readonly="payment_id or state not in (False, 'portfolio')" />
                             <field name="partner_id" readonly="payment_id or state not in (False, 'portfolio')" />
                             <field name="amount" readonly="payment_id or state not in (False, 'portfolio')" />
                             <field name="date_received" readonly="payment_id" />
@@ -149,6 +151,7 @@
                 <separator />
                 <filter name="filter_date_due" string="Due Date" date="date_due" />
                 <group>
+                    <filter name="group_type" string="Type" context="{'group_by': 'note_type'}" />
                     <filter name="group_state" string="Status" context="{'group_by': 'state'}" />
                     <filter name="group_bank" string="Bank" context="{'group_by': 'bank_journal_id'}" />
                     <filter name="group_partner" string="Customer" context="{'group_by': 'partner_id'}" />

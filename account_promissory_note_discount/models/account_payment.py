@@ -8,6 +8,10 @@ class AccountPayment(models.Model):
     _inherit = "account.payment"
 
     is_promissory_note = fields.Boolean(compute="_compute_is_promissory_note")
+    promissory_note_type = fields.Selection(
+        selection=lambda self: self.env["account.promissory.note"]._get_note_types(),
+        compute="_compute_is_promissory_note",
+    )
     promissory_note_number = fields.Char(copy=False)
     promissory_note_date_due = fields.Date(
         string="Promissory Note Due Date", copy=False
@@ -19,11 +23,28 @@ class AccountPayment(models.Model):
     )
     def _compute_is_promissory_note(self):
         for payment in self:
-            payment.is_promissory_note = (
-                payment.journal_id.is_promissory_note_journal
-                and payment.payment_type == "inbound"
-                and payment.partner_type == "customer"
-            )
+            note_type = payment._get_promissory_note_type()
+            payment.promissory_note_type = note_type
+            payment.is_promissory_note = bool(note_type)
+
+    def _get_promissory_note_type(self):
+        """Type of the note created by the payment, or False if it creates none."""
+        self.ensure_one()
+        if (
+            self.journal_id.is_promissory_note_journal
+            and self.payment_type == "inbound"
+            and self.partner_type == "customer"
+        ):
+            return "promissory_note"
+        return False
+
+    def _prepare_promissory_note_vals(self):
+        self.ensure_one()
+        return {
+            "payment_id": self.id,
+            "company_id": self.company_id.id,
+            "note_type": self.promissory_note_type,
+        }
 
     def _check_promissory_note(self):
         for payment in self:
@@ -51,13 +72,15 @@ class AccountPayment(models.Model):
         notes = self.filtered("is_promissory_note")
         notes._check_promissory_note()
         result = super().action_post()
-        self.env["account.promissory.note"].create(
-            [
-                {"payment_id": payment.id, "company_id": payment.company_id.id}
-                for payment in notes
-                if not payment.promissory_note_ids
-            ]
-        )
+        vals_list = []
+        for payment in notes:
+            vals = payment._prepare_promissory_note_vals()
+            if payment.promissory_note_ids:
+                # The payment may have changed while it was back in draft
+                payment.promissory_note_ids.write(vals)
+            else:
+                vals_list.append(vals)
+        self.env["account.promissory.note"].create(vals_list)
         return result
 
     def write(self, vals):

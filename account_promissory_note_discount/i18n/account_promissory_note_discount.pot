@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 10:20+0000\n"
-"PO-Revision-Date: 2026-12-22 10:20+0000\n"
+"POT-Creation-Date: 2026-12-22 11:39+0000\n"
+"PO-Revision-Date: 2026-12-22 11:39+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -68,6 +68,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_promissory_note_discount/models/account_promissory_note_discount.py:0
 msgid "Add at least one promissory note."
+msgstr ""
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_promissory_note_discount.py:0
+msgid "All the notes of a remittance must be of the same type."
 msgstr ""
 
 #. module: account_promissory_note_discount
@@ -598,6 +604,11 @@ msgid "Nominal"
 msgstr ""
 
 #. module: account_promissory_note_discount
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_account_payment_form
+msgid "Note"
+msgstr ""
+
+#. module: account_promissory_note_discount
 #. odoo-python
 #: code:addons/account_promissory_note_discount/models/account_promissory_note.py:0
 msgid "Note collected"
@@ -703,7 +714,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_move_line__promissory_note_id
 #: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_payment__promissory_note_ids
 #: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_return__note_id
-#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_account_payment_form
+#: model:ir.model.fields.selection,name:account_promissory_note_discount.selection__account_promissory_note__note_type__promissory_note
 msgid "Promissory Note"
 msgstr ""
 
@@ -728,6 +739,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_payment__promissory_note_number
 #: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_payment_register__promissory_note_number
 msgid "Promissory Note Number"
+msgstr ""
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_payment__promissory_note_type
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_payment_register__promissory_note_type
+msgid "Promissory Note Type"
 msgstr ""
 
 #. module: account_promissory_note_discount
@@ -1092,6 +1109,14 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_discount_list
 #: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_list
 msgid "Total"
+msgstr ""
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__note_type
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__note_type
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_discount_search
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_search
+msgid "Type"
 msgstr ""
 
 #. module: account_promissory_note_discount
