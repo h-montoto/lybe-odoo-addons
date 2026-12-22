@@ -1,0 +1,1223 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_promissory_note_discount
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 10:20+0000\n"
+"PO-Revision-Date: 2026-12-22 10:20+0000\n"
+"Last-Translator: Hugo Montoto\n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.constraint,message:account_promissory_note_discount.constraint_account_promissory_note_payment_uniq
+msgid "A payment can only have one promissory note."
+msgstr "Un cobro solo puede tener un pagaré."
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,help:account_promissory_note_discount.field_account_journal__promissory_note_bridge_account_id
+msgid ""
+"Account of the amounts the bank pays or charges, until they are reconciled "
+"with the bank statement. Set the account of the bank itself only if its "
+"statements are not recorded in Odoo: otherwise every amount would be counted"
+" twice."
+msgstr ""
+"Cuenta de los importes que el banco abona o carga, hasta que se concilian "
+"con el extracto bancario. Indique la cuenta del propio banco solo si sus "
+"extractos no se registran en Odoo: en caso contrario, cada importe se "
+"contaría dos veces."
+
+#. module: account_promissory_note_discount
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.res_config_settings_view_form
+msgid "Accounts"
+msgstr "Cuentas"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__message_needaction
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__message_needaction
+msgid "Action Needed"
+msgstr "Acción necesaria"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__activity_ids
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__activity_ids
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__activity_exception_decoration
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__activity_state
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__activity_state
+msgid "Activity State"
+msgstr ""
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__activity_type_icon
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_promissory_note_discount.py:0
+msgid "Add at least one promissory note."
+msgstr "Añada al menos un pagaré."
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__amount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_return__amount
+msgid "Amount"
+msgstr "Importe"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__message_attachment_count
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__bank_journal_id
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_collect__bank_journal_id
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__bank_journal_id
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_return__bank_journal_id
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_discount_search
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_search
+msgid "Bank"
+msgstr "Banco"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__charge_mode
+msgid "Bank Charges"
+msgstr "Gastos del banco"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_res_company__promissory_note_commission_account_id
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_res_config_settings__promissory_note_commission_account_id
+msgid "Bank Commission Account"
+msgstr "Cuenta de comisiones bancarias"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,help:account_promissory_note_discount.field_account_promissory_note__bank_journal_id
+msgid "Bank where the note has been discounted or presented for collection."
+msgstr "Banco en el que se ha descontado o presentado al cobro el pagaré."
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields.selection,name:account_promissory_note_discount.selection__account_promissory_note__state__cancel
+msgid "Cancelled"
+msgstr "Cancelado"
+
+#. module: account_promissory_note_discount
+#: model:ir.model,name:account_promissory_note_discount.model_account_promissory_note_collect
+msgid "Collect Promissory Notes"
+msgstr "Cobrar pagarés"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields.selection,name:account_promissory_note_discount.selection__account_promissory_note__state__collected
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_search
+msgid "Collected"
+msgstr "Cobrado"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__collection_move_id
+msgid "Collection Entry"
+msgstr "Asiento de cobro"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__commission_amount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__commission_amount
+msgid "Commission"
+msgstr "Comisión"
+
+#. module: account_promissory_note_discount
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.res_config_settings_view_form
+msgid "Commissions and fees"
+msgstr "Comisiones y gastos"
+
+#. module: account_promissory_note_discount
+#: model:ir.model,name:account_promissory_note_discount.model_res_company
+msgid "Companies"
+msgstr "Compañías"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__company_id
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_collect__company_id
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__company_id
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_return__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: account_promissory_note_discount
+#: model:ir.model,name:account_promissory_note_discount.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__date_settlement
+msgid "Considered Collected On"
+msgstr "Se da por cobrado el"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,help:account_promissory_note_discount.field_account_promissory_note_return__invoice_fees
+msgid "Create a draft invoice for the return fees."
+msgstr "Crear una factura en borrador por los gastos de devolución."
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__create_uid
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_collect__create_uid
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__create_uid
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_return__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__create_date
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_collect__create_date
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__create_date
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_return__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__currency_id
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__currency_id
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_return__currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__partner_id
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_return__partner_id
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_search
+msgid "Customer"
+msgstr "Cliente"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_collect__date
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__date
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_return__date
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_discount_search
+msgid "Date"
+msgstr "Fecha"
+
+#. module: account_promissory_note_discount
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.res_config_settings_view_form
+msgid ""
+"Days after the due date before a discounted note is considered collected."
+msgstr ""
+"Días tras el vencimiento antes de dar por cobrado un pagaré descontado."
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,help:account_promissory_note_discount.field_res_company__promissory_note_grace_days
+#: model:ir.model.fields,help:account_promissory_note_discount.field_res_config_settings__promissory_note_grace_days
+msgid ""
+"Days to wait after the due date before a discounted note is considered "
+"collected."
+msgstr ""
+"Días de espera tras el vencimiento antes de dar por cobrado un pagaré "
+"descontado."
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__debt_account_id
+msgid "Debt Account"
+msgstr "Cuenta de deuda"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,help:account_promissory_note_discount.field_account_journal__promissory_note_debt_account_id
+msgid "Debt with this bank for the notes it has discounted."
+msgstr "Deuda con este banco por los pagarés que ha descontado."
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields.selection,name:account_promissory_note_discount.selection__account_promissory_note_discount__charge_mode__note
+msgid "Detailed by note"
+msgstr "Detallados por pagaré"
+
+#. module: account_promissory_note_discount
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_collect_form
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_return_form
+msgid "Discard"
+msgstr "Descartar"
+
+#. module: account_promissory_note_discount
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_discount_form
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_form
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_list
+msgid "Discount"
+msgstr "Descontar"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__move_id
+msgid "Discount Entry"
+msgstr "Asiento de descuento"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_res_company__promissory_note_interest_account_id
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_res_config_settings__promissory_note_interest_account_id
+msgid "Discount Interest Account"
+msgstr "Cuenta de intereses de descuento"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__discount_id
+msgid "Discount Remittance"
+msgstr "Remesa de descuento"
+
+#. module: account_promissory_note_discount
+#: model:ir.actions.act_window,name:account_promissory_note_discount.action_promissory_note_discount
+#: model:ir.ui.menu,name:account_promissory_note_discount.menu_promissory_note_discount
+msgid "Discount Remittances"
+msgstr "Remesas de descuento"
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_promissory_note_discount.py:0
+msgid "Discount commission"
+msgstr "Comisión de descuento"
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_promissory_note_discount.py:0
+msgid "Discount interest"
+msgstr "Intereses de descuento"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields.selection,name:account_promissory_note_discount.selection__account_promissory_note__opening_state__discounted
+#: model:ir.model.fields.selection,name:account_promissory_note_discount.selection__account_promissory_note__state__discounted
+#: model:ir.model.fields.selection,name:account_promissory_note_discount.selection__account_promissory_note_discount__state__posted
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_discount_search
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_search
+msgid "Discounted"
+msgstr "Descontado"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__discounted_account_id
+msgid "Discounted Account"
+msgstr "Cuenta de efectos descontados"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_res_company__promissory_note_discounted_account_id
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_res_config_settings__promissory_note_discounted_account_id
+msgid "Discounted Notes Account"
+msgstr "Cuenta de pagarés descontados"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_journal__promissory_note_debt_account_id
+msgid "Discounted Notes Debt Account"
+msgstr "Cuenta de deuda por pagarés descontados"
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_promissory_note.py:0
+msgid "Discounted note collected by the bank"
+msgstr "Pagaré descontado cobrado por el banco"
+
+#. module: account_promissory_note_discount
+#: model_terms:ir.actions.act_window,help:account_promissory_note_discount.action_promissory_note_risk
+msgid "Discounted notes that the bank could still return unpaid."
+msgstr "Pagarés descontados que el banco todavía podría devolver impagados."
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_journal__display_name
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_move__display_name
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_payment__display_name
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_payment_register__display_name
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__display_name
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_collect__display_name
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__display_name
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_return__display_name
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_res_company__display_name
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields.selection,name:account_promissory_note_discount.selection__account_promissory_note__state__draft
+#: model:ir.model.fields.selection,name:account_promissory_note_discount.selection__account_promissory_note_discount__state__draft
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_discount_search
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__date_due
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_account_payment_form
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_account_payment_register_form
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_search
+msgid "Due Date"
+msgstr "Vencimiento"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,help:account_promissory_note_discount.field_account_promissory_note__date_settlement
+msgid "Due date plus the grace days of the company."
+msgstr "Vencimiento más los días de margen de la compañía."
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,help:account_promissory_note_discount.field_account_promissory_note__settlement_move_id
+msgid "Entry that cancels the debt with the bank."
+msgstr "Asiento que cancela la deuda con el banco."
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__fee_invoice_id
+msgid "Fee Invoice"
+msgstr "Factura de gastos"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__message_follower_ids
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__message_partner_ids
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,help:account_promissory_note_discount.field_account_promissory_note__activity_type_icon
+#: model:ir.model.fields,help:account_promissory_note_discount.field_account_promissory_note_discount__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: account_promissory_note_discount
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.res_config_settings_view_form
+msgid "Grace days"
+msgstr "Días de margen"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__has_message
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_journal__id
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_move__id
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_move_line__id
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_payment__id
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_payment_register__id
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__id
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_collect__id
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__id
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_return__id
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_res_company__id
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_res_config_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__activity_exception_icon
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,help:account_promissory_note_discount.field_account_promissory_note__activity_exception_icon
+#: model:ir.model.fields,help:account_promissory_note_discount.field_account_promissory_note_discount__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,help:account_promissory_note_discount.field_account_promissory_note__message_needaction
+#: model:ir.model.fields,help:account_promissory_note_discount.field_account_promissory_note_discount__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,help:account_promissory_note_discount.field_account_promissory_note__message_has_error
+#: model:ir.model.fields,help:account_promissory_note_discount.field_account_promissory_note__message_has_sms_error
+#: model:ir.model.fields,help:account_promissory_note_discount.field_account_promissory_note_discount__message_has_error
+#: model:ir.model.fields,help:account_promissory_note_discount.field_account_promissory_note_discount__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields.selection,name:account_promissory_note_discount.selection__account_promissory_note__opening_state__portfolio
+#: model:ir.model.fields.selection,name:account_promissory_note_discount.selection__account_promissory_note__state__portfolio
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_search
+msgid "In Portfolio"
+msgstr "En cartera"
+
+#. module: account_promissory_note_discount
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.res_config_settings_view_form
+msgid "In portfolio"
+msgstr "En cartera"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__opening_state
+msgid "Initial Status"
+msgstr "Estado inicial"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__interest_amount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__interest_amount
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.res_config_settings_view_form
+msgid "Interest"
+msgstr "Intereses"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_return__invoice_fees
+msgid "Invoice the Fees to the Customer"
+msgstr "Facturar los gastos al cliente"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__message_is_follower
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_payment__is_promissory_note
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_payment_register__is_promissory_note
+msgid "Is Promissory Note"
+msgstr "Es un pagaré"
+
+#. module: account_promissory_note_discount
+#: model:ir.model,name:account_promissory_note_discount.model_account_journal
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.res_config_settings_view_form
+msgid "Journal"
+msgstr "Diario"
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_promissory_note.py:0
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_form
+msgid "Journal Entries"
+msgstr "Asientos contables"
+
+#. module: account_promissory_note_discount
+#: model:ir.model,name:account_promissory_note_discount.model_account_move
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_discount_form
+msgid "Journal Entry"
+msgstr "Asiento contable"
+
+#. module: account_promissory_note_discount
+#: model:ir.model,name:account_promissory_note_discount.model_account_move_line
+msgid "Journal Item"
+msgstr "Apunte contable"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__move_line_ids
+msgid "Journal Items"
+msgstr "Apuntes contables"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,help:account_promissory_note_discount.field_res_company__promissory_note_journal_id
+#: model:ir.model.fields,help:account_promissory_note_discount.field_res_config_settings__promissory_note_journal_id
+msgid "Journal of the discount, collection, maturity and unpaid entries."
+msgstr "Diario de los asientos de descuento, cobro, vencimiento e impago."
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__write_uid
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_collect__write_uid
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__write_uid
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_return__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__write_date
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_collect__write_date
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__write_date
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_return__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: account_promissory_note_discount
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_form
+msgid "Mark as Collected"
+msgstr "Marcar como cobrado"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__settlement_move_id
+msgid "Maturity Entry"
+msgstr "Asiento de vencimiento"
+
+#. module: account_promissory_note_discount
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_search
+msgid "Maturity with Errors"
+msgstr "Vencimiento con errores"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__message_has_error
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__message_ids
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__my_activity_date_deadline
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__net_amount
+msgid "Net Received"
+msgstr "Líquido recibido"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__activity_date_deadline
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__activity_summary
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__activity_type_id
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: account_promissory_note_discount
+#: model_terms:ir.actions.act_window,help:account_promissory_note_discount.action_promissory_note_risk
+msgid "No outstanding risk"
+msgstr "No hay riesgo vivo"
+
+#. module: account_promissory_note_discount
+#: model_terms:ir.actions.act_window,help:account_promissory_note_discount.action_promissory_note
+msgid "No promissory notes"
+msgstr "No hay pagarés"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__amount_total
+msgid "Nominal"
+msgstr "Nominal"
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_promissory_note.py:0
+msgid "Note collected"
+msgstr "Pagaré cobrado"
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_promissory_note_discount.py:0
+msgid "Notes discounted"
+msgstr "Pagarés descontados"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_res_company__promissory_note_portfolio_account_id
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_res_config_settings__promissory_note_portfolio_account_id
+msgid "Notes in Portfolio Account"
+msgstr "Cuenta de pagarés en cartera"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__name
+msgid "Number"
+msgstr "Número"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__message_needaction_counter
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__message_has_error_counter
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,help:account_promissory_note_discount.field_account_promissory_note__message_needaction_counter
+#: model:ir.model.fields,help:account_promissory_note_discount.field_account_promissory_note_discount__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,help:account_promissory_note_discount.field_account_promissory_note__message_has_error_counter
+#: model:ir.model.fields,help:account_promissory_note_discount.field_account_promissory_note_discount__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields.selection,name:account_promissory_note_discount.selection__account_promissory_note_discount__charge_mode__total
+msgid "One total for the remittance"
+msgstr "Un total para la remesa"
+
+#. module: account_promissory_note_discount
+#: model:ir.actions.act_window,name:account_promissory_note_discount.action_promissory_note_risk
+msgid "Outstanding Risk by Bank"
+msgstr "Riesgo vivo por banco"
+
+#. module: account_promissory_note_discount
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_search
+msgid "Overdue in Portfolio"
+msgstr "Vencidos en cartera"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,help:account_promissory_note_discount.field_account_promissory_note__unpaid_residual
+msgid "Part of an unpaid note that the customer still owes."
+msgstr "Parte de un pagaré impagado que el cliente todavía debe."
+
+#. module: account_promissory_note_discount
+#: model:ir.model,name:account_promissory_note_discount.model_account_payment_register
+msgid "Pay"
+msgstr "Pagar"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__payment_id
+msgid "Payment"
+msgstr "Cobro"
+
+#. module: account_promissory_note_discount
+#: model:ir.model,name:account_promissory_note_discount.model_account_payment
+msgid "Payments"
+msgstr "Pagos"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__unpaid_residual
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_search
+msgid "Pending from Customer"
+msgstr "Pendiente del cliente"
+
+#. module: account_promissory_note_discount
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.res_config_settings_view_form
+msgid "Product used to invoice the return fees to the customer."
+msgstr "Producto con el que se facturan al cliente los gastos de devolución."
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,help:account_promissory_note_discount.field_res_company__promissory_note_fee_product_id
+#: model:ir.model.fields,help:account_promissory_note_discount.field_res_config_settings__promissory_note_fee_product_id
+msgid ""
+"Product used to invoice the return fees to the customer. It defines the "
+"income account and the taxes."
+msgstr ""
+"Producto con el que se facturan al cliente los gastos de devolución. Define "
+"la cuenta de ingresos y los impuestos."
+
+#. module: account_promissory_note_discount
+#: model:ir.model,name:account_promissory_note_discount.model_account_promissory_note
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_move_line__promissory_note_id
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_payment__promissory_note_ids
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_return__note_id
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_account_payment_form
+msgid "Promissory Note"
+msgstr "Pagaré"
+
+#. module: account_promissory_note_discount
+#: model:ir.model,name:account_promissory_note_discount.model_account_promissory_note_discount
+msgid "Promissory Note Discount Remittance"
+msgstr "Remesa de descuento de pagarés"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_payment__promissory_note_date_due
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_payment_register__promissory_note_date_due
+msgid "Promissory Note Due Date"
+msgstr "Vencimiento del pagaré"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_res_company__promissory_note_grace_days
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_res_config_settings__promissory_note_grace_days
+msgid "Promissory Note Grace Days"
+msgstr "Días de margen de los pagarés"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_payment__promissory_note_number
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_payment_register__promissory_note_number
+msgid "Promissory Note Number"
+msgstr "Número de pagaré"
+
+#. module: account_promissory_note_discount
+#: model:ir.actions.act_window,name:account_promissory_note_discount.action_promissory_note
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_collect__note_ids
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__note_ids
+#: model:ir.ui.menu,name:account_promissory_note_discount.menu_promissory_note
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_account_journal_form
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_discount_form
+msgid "Promissory Notes"
+msgstr "Pagarés"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_journal__promissory_note_bridge_account_id
+msgid "Promissory Notes Bridge Account"
+msgstr "Cuenta puente de pagarés"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_res_company__promissory_note_journal_id
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_res_config_settings__promissory_note_journal_id
+msgid "Promissory Notes Journal"
+msgstr "Diario de pagarés"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_journal__is_promissory_note_journal
+msgid "Promissory Notes Portfolio"
+msgstr "Cartera de pagarés"
+
+#. module: account_promissory_note_discount
+#: model:ir.actions.server,name:account_promissory_note_discount.ir_cron_settle_promissory_notes_ir_actions_server
+msgid "Promissory Notes: settle the discounted notes due"
+msgstr "Pagarés: contabilizar el vencimiento de los descontados"
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_payment.py:0
+msgid "Promissory notes must be in the currency of the company."
+msgstr "Los pagarés deben estar en la moneda de la compañía."
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__date_received
+msgid "Received On"
+msgstr "Recibido el"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__name
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_discount_list
+msgid "Reference"
+msgstr "Referencia"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,help:account_promissory_note_discount.field_account_promissory_note_discount__name
+msgid "Reference of the discount given by the bank."
+msgstr "Referencia del descuento que asigna el banco."
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_promissory_note.py:0
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_collect_form
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_form
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_list
+msgid "Register Collection"
+msgstr "Registrar cobro"
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_promissory_note.py:0
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_return_form
+msgid "Register Unpaid Note"
+msgstr "Registrar impagado"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__activity_user_id
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_res_company__promissory_note_fee_product_id
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_res_config_settings__promissory_note_fee_product_id
+msgid "Return Fee Product"
+msgstr "Producto de gastos de devolución"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_return__fee_amount
+msgid "Return Fees"
+msgstr "Gastos de devolución"
+
+#. module: account_promissory_note_discount
+#: model:ir.model,name:account_promissory_note_discount.model_account_promissory_note_return
+msgid "Return Unpaid Promissory Note"
+msgstr "Devolver pagaré impagado"
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_promissory_note.py:0
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.res_config_settings_view_form
+msgid "Return fees"
+msgstr "Gastos de devolución"
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/wizards/account_promissory_note_return.py:0
+msgid "Return fees of the promissory note %s"
+msgstr "Gastos de devolución del pagaré %s"
+
+#. module: account_promissory_note_discount
+#: model:ir.ui.menu,name:account_promissory_note_discount.menu_promissory_note_risk
+msgid "Risk by Bank"
+msgstr "Riesgo por banco"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__message_has_sms_error
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_promissory_note.py:0
+#: code:addons/account_promissory_note_discount/wizards/account_promissory_note_collect.py:0
+msgid "Select notes of a single company."
+msgstr "Seleccione pagarés de una sola compañía."
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_promissory_note.py:0
+msgid "Set the bank that discounted the note %s."
+msgstr "Indique el banco que descontó el pagaré %s."
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_promissory_note_discount.py:0
+msgid "Set the bank that discounts the notes."
+msgstr "Indique el banco que descuenta los pagarés."
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_promissory_note.py:0
+msgid "Set the bank that returns the note."
+msgstr "Indique el banco que devuelve el pagaré."
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_payment.py:0
+msgid "Set the customer of the promissory note."
+msgstr "Indique el cliente del pagaré."
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_payment.py:0
+msgid "Set the due date of the promissory note."
+msgstr "Indique el vencimiento del pagaré."
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_journal.py:0
+msgid "Set the field '%(field)s' in the journal %(journal)s."
+msgstr "Indique el campo «%(field)s» en el diario %(journal)s."
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/res_company.py:0
+msgid ""
+"Set the field '%(field)s' of the company %(company)s in the accounting "
+"settings."
+msgstr ""
+"Indique el campo «%(field)s» de la compañía %(company)s en los ajustes de "
+"contabilidad."
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__settlement_error
+msgid "Settlement Error"
+msgstr "Error de vencimiento"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__state
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__state
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_return__note_state
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_search
+msgid "Status"
+msgstr "Estado"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,help:account_promissory_note_discount.field_account_promissory_note__activity_state
+#: model:ir.model.fields,help:account_promissory_note_discount.field_account_promissory_note_discount__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,help:account_promissory_note_discount.field_account_promissory_note__opening_state
+msgid ""
+"Status of a note that was already alive when it was entered by hand. No "
+"entry is created: its balance must be in the opening entries."
+msgstr ""
+"Situación de un pagaré que ya estaba vivo al introducirlo a mano. No se crea"
+" ningún asiento: su saldo debe estar en los asientos de apertura."
+
+#. module: account_promissory_note_discount
+#: model:ir.model.constraint,message:account_promissory_note_discount.constraint_account_promissory_note_amount_positive
+msgid "The amount of a promissory note must be positive."
+msgstr "El importe de un pagaré debe ser positivo."
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_promissory_note_discount.py:0
+msgid "The bank charges cannot exceed the amount of the notes."
+msgstr "Los gastos del banco no pueden superar el importe de los pagarés."
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,help:account_promissory_note_discount.field_account_journal__is_promissory_note_journal
+msgid ""
+"The customer payments registered in this journal are promissory notes kept "
+"in portfolio until they are discounted or collected."
+msgstr ""
+"Los cobros de clientes registrados en este diario son pagarés que quedan en "
+"cartera hasta que se descuentan o se cobran."
+
+#. module: account_promissory_note_discount
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.res_config_settings_view_form
+msgid "The debt and the bridge account of each bank are set in its journal."
+msgstr ""
+"La cuenta de deuda y la cuenta puente de cada banco se indican en su diario."
+
+#. module: account_promissory_note_discount
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_form
+msgid ""
+"The debt with the bank will be cancelled now, without waiting for the grace "
+"days. Continue?"
+msgstr ""
+"La deuda con el banco se cancelará ahora, sin esperar a los días de margen. "
+"¿Continuar?"
+
+#. module: account_promissory_note_discount
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_discount_form
+msgid ""
+"The discount entry will be cancelled and the notes will return to the "
+"portfolio. Continue?"
+msgstr ""
+"Se cancelará el asiento de descuento y los pagarés volverán a cartera. "
+"¿Continuar?"
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_payment.py:0
+msgid ""
+"The due date of the note %s can only be changed while it is in portfolio."
+msgstr ""
+"El vencimiento del pagaré %s solo se puede cambiar mientras está en cartera."
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/res_company.py:0
+msgid "The grace days cannot be negative."
+msgstr "Los días de margen no pueden ser negativos."
+
+#. module: account_promissory_note_discount
+#: model:ir.model.constraint,message:account_promissory_note_discount.constraint_account_promissory_note_charges_positive
+#: model:ir.model.constraint,message:account_promissory_note_discount.constraint_account_promissory_note_discount_charges_positive
+msgid "The interest and the commission cannot be negative."
+msgstr "Los intereses y la comisión no pueden ser negativos."
+
+#. module: account_promissory_note_discount
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_form
+msgid "The last entry of this note will be cancelled. Continue?"
+msgstr "Se cancelará el último asiento de este pagaré. ¿Continuar?"
+
+#. module: account_promissory_note_discount
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_form
+msgid "The maturity could not be booked:"
+msgstr "No se ha podido contabilizar el vencimiento:"
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/wizards/account_promissory_note_return.py:0
+msgid "The note %(note)s must be returned by the bank %(bank)s."
+msgstr "El pagaré %(note)s debe devolverlo el banco %(bank)s."
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_promissory_note.py:0
+msgid "The note %s already has entries. Undo them before changing it."
+msgstr "El pagaré %s ya tiene asientos. Deshágalos antes de modificarlo."
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_promissory_note.py:0
+msgid "The note %s already has entries. Undo them before deleting it."
+msgstr "El pagaré %s ya tiene asientos. Deshágalos antes de eliminarlo."
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_promissory_note.py:0
+msgid "The note %s comes from a payment. Cancel the payment instead."
+msgstr "El pagaré %s procede de un cobro. Cancele el cobro en su lugar."
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_promissory_note.py:0
+msgid "The note %s has nothing to undo."
+msgstr "El pagaré %s no tiene nada que deshacer."
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_promissory_note_discount.py:0
+msgid "The note %s is already due on the date of the discount."
+msgstr "El pagaré %s ya ha vencido en la fecha del descuento."
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_promissory_note.py:0
+msgid "The note %s is not due yet."
+msgstr "El pagaré %s todavía no ha vencido."
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_payment.py:0
+msgid ""
+"The payment method of the journal %s needs an outstanding receipts account "
+"that allows reconciliation: it is the account of the notes in portfolio."
+msgstr ""
+"El método de pago del diario %s necesita una cuenta de cobros pendientes que"
+" permita la conciliación: es la cuenta de los pagarés en cartera."
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_promissory_note.py:0
+msgid ""
+"The return fees are already invoiced in %s. Refund or cancel that invoice "
+"first."
+msgstr ""
+"Los gastos de devolución ya están facturados en %s. Rectifique o cancele "
+"antes esa factura."
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/wizards/account_promissory_note_return.py:0
+msgid "The return fees cannot be negative."
+msgstr "Los gastos de devolución no pueden ser negativos."
+
+#. module: account_promissory_note_discount
+#: model_terms:ir.actions.act_window,help:account_promissory_note_discount.action_promissory_note
+msgid ""
+"They are created when a customer payment is registered in a promissory\n"
+"                notes journal. Enter by hand only those that were already alive before\n"
+"                using this module."
+msgstr ""
+"Se crean al registrar un cobro de cliente en un diario de pagarés. "
+"Introduzca a mano solo los que ya estaban vivos antes de usar este módulo."
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_move.py:0
+msgid ""
+"This entry belongs to the promissory note %(note)s. Undo the operation from "
+"the note or from its discount remittance."
+msgstr ""
+"Este asiento pertenece al pagaré %(note)s. Deshaga la operación desde el "
+"pagaré o desde su remesa de descuento."
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_promissory_note.py:0
+msgid ""
+"This operation is not possible on the note %(note)s: its status is "
+"'%(state)s'."
+msgstr ""
+"Esta operación no es posible en el pagaré %(note)s: su estado es "
+"«%(state)s»."
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_promissory_note_discount.py:0
+msgid "This remittance is already discounted."
+msgstr "Esta remesa ya está descontada."
+
+#. module: account_promissory_note_discount
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_discount_form
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_discount_list
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_list
+msgid "Total"
+msgstr "Total"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,help:account_promissory_note_discount.field_account_promissory_note__activity_exception_decoration
+#: model:ir.model.fields,help:account_promissory_note_discount.field_account_promissory_note_discount__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: account_promissory_note_discount
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_discount_form
+msgid "Undo Discount"
+msgstr "Deshacer descuento"
+
+#. module: account_promissory_note_discount
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_form
+msgid "Undo Last Step"
+msgstr "Deshacer último paso"
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_promissory_note_discount.py:0
+msgid "Undo the discount before changing the remittance."
+msgstr "Deshaga el descuento antes de modificar la remesa."
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_promissory_note_discount.py:0
+msgid "Undo the discount before deleting the remittance."
+msgstr "Deshaga el descuento antes de eliminar la remesa."
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields.selection,name:account_promissory_note_discount.selection__account_promissory_note__state__unpaid
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_form
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_search
+msgid "Unpaid"
+msgstr "Impagado"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__return_move_id
+msgid "Unpaid Entry"
+msgstr "Asiento de impago"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_res_company__promissory_note_unpaid_account_id
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_res_config_settings__promissory_note_unpaid_account_id
+msgid "Unpaid Notes Account"
+msgstr "Cuenta de pagarés impagados"
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_promissory_note.py:0
+msgid "Unpaid note"
+msgstr "Pagaré impagado"
+
+#. module: account_promissory_note_discount
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_collect_form
+msgid ""
+"Use it for the notes that were not discounted. If the bank statement\n"
+"                    is in Odoo, you can also reconcile it directly with the note."
+msgstr ""
+"Úselo para los pagarés que no se descontaron. Si el extracto bancario está "
+"en Odoo, también puede conciliarlo directamente con el pagaré."
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,help:account_promissory_note_discount.field_res_company__promissory_note_commission_account_id
+#: model:ir.model.fields,help:account_promissory_note_discount.field_res_config_settings__promissory_note_commission_account_id
+msgid "Used for the discount commissions and for the return fees."
+msgstr "Se usa para las comisiones de descuento y los gastos de devolución."
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,help:account_promissory_note_discount.field_res_company__promissory_note_portfolio_account_id
+#: model:ir.model.fields,help:account_promissory_note_discount.field_res_config_settings__promissory_note_portfolio_account_id
+msgid ""
+"Used only for the notes entered by hand. The notes received with a payment "
+"use the outstanding account of that payment."
+msgstr ""
+"Se usa solo para los pagarés introducidos a mano. Los recibidos con un cobro"
+" usan la cuenta de cobros pendientes de ese cobro."
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__website_message_ids
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,help:account_promissory_note_discount.field_account_promissory_note__website_message_ids
+#: model:ir.model.fields,help:account_promissory_note_discount.field_account_promissory_note_discount__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_promissory_note.py:0
+msgid "id"
+msgstr ""

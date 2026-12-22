@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 LyBe Creators - Hugo Montoto <hugo.montoto@gmail.com>
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="view_promissory_note_discount_list" model="ir.ui.view">
+        <field name="model">account.promissory.note.discount</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="currency_id" column_invisible="True" />
+                <field name="date" />
+                <field name="display_name" string="Reference" />
+                <field name="bank_journal_id" />
+                <field name="amount_total" sum="Total" />
+                <field name="interest_amount" sum="Total" optional="show" />
+                <field name="commission_amount" sum="Total" optional="show" />
+                <field name="net_amount" sum="Total" />
+                <field name="company_id" groups="base.group_multi_company" optional="hide" />
+                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'posted'" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_promissory_note_discount_form" model="ir.ui.view">
+        <field name="model">account.promissory.note.discount</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                        name="action_discount"
+                        type="object"
+                        string="Discount"
+                        class="btn-primary"
+                        invisible="state != 'draft'"
+                    />
+                    <button
+                        name="action_undo"
+                        type="object"
+                        string="Undo Discount"
+                        invisible="state != 'posted'"
+                        confirm="The discount entry will be cancelled and the notes will return to the portfolio. Continue?"
+                    />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <field name="currency_id" invisible="1" />
+                    <field name="move_id" invisible="1" />
+                    <div class="oe_button_box" name="button_box">
+                        <button
+                            name="action_open_move"
+                            type="object"
+                            string="Journal Entry"
+                            icon="fa-bars"
+                            class="oe_stat_button"
+                            groups="account.group_account_readonly"
+                            invisible="not move_id"
+                        />
+                    </div>
+                    <group>
+                        <group>
+                            <field name="bank_journal_id" options="{'no_create': True}" required="1" readonly="state == 'posted'" />
+                            <field name="name" />
+                            <field name="date" readonly="state == 'posted'" />
+                            <field name="company_id" groups="base.group_multi_company" readonly="id" />
+                        </group>
+                        <group>
+                            <field name="charge_mode" widget="radio" readonly="state == 'posted'" />
+                            <field name="amount_total" />
+                            <field name="interest_amount" readonly="state == 'posted' or charge_mode == 'note'" />
+                            <field name="commission_amount" readonly="state == 'posted' or charge_mode == 'note'" />
+                            <field name="net_amount" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="notes" string="Promissory Notes">
+                            <field
+                                name="note_ids"
+                                widget="many2many"
+                                readonly="state == 'posted'"
+                                domain="[('state', '=', 'portfolio'), ('company_id', '=', company_id)]"
+                            >
+                                <list editable="bottom" create="0">
+                                    <field name="currency_id" column_invisible="True" />
+                                    <field name="name" readonly="1" />
+                                    <field name="partner_id" readonly="1" />
+                                    <field name="date_due" readonly="1" />
+                                    <field name="amount" readonly="1" sum="Total" />
+                                    <field name="interest_amount" readonly="parent.charge_mode == 'total'" sum="Total" />
+                                    <field name="commission_amount" readonly="parent.charge_mode == 'total'" sum="Total" />
+                                    <field name="state" readonly="1" widget="badge" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+
+    <record id="view_promissory_note_discount_search" model="ir.ui.view">
+        <field name="model">account.promissory.note.discount</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="bank_journal_id" />
+                <field name="note_ids" />
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]" />
+                <filter name="posted" string="Discounted" domain="[('state', '=', 'posted')]" />
+                <filter name="filter_date" string="Date" date="date" />
+                <group>
+                    <filter name="group_bank" string="Bank" context="{'group_by': 'bank_journal_id'}" />
+                    <filter name="group_date" string="Date" context="{'group_by': 'date:month'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_promissory_note_discount" model="ir.actions.act_window">
+        <field name="name">Discount Remittances</field>
+        <field name="res_model">account.promissory.note.discount</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

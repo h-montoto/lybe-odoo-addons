@@ -1,0 +1,105 @@
+# Copyright 2026 LyBe Creators - Hugo Montoto <hugo.montoto@gmail.com>
+# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+from odoo import api, fields, models
+from odoo.exceptions import UserError
+
+
+class AccountPayment(models.Model):
+    _inherit = "account.payment"
+
+    is_promissory_note = fields.Boolean(compute="_compute_is_promissory_note")
+    promissory_note_number = fields.Char(copy=False)
+    promissory_note_date_due = fields.Date(
+        string="Promissory Note Due Date", copy=False
+    )
+    promissory_note_ids = fields.One2many("account.promissory.note", "payment_id")
+
+    @api.depends(
+        "journal_id.is_promissory_note_journal", "payment_type", "partner_type"
+    )
+    def _compute_is_promissory_note(self):
+        for payment in self:
+            payment.is_promissory_note = (
+                payment.journal_id.is_promissory_note_journal
+                and payment.payment_type == "inbound"
+                and payment.partner_type == "customer"
+            )
+
+    def _check_promissory_note(self):
+        for payment in self:
+            if not payment.promissory_note_date_due:
+                raise UserError(self.env._("Set the due date of the promissory note."))
+            if not payment.partner_id:
+                raise UserError(self.env._("Set the customer of the promissory note."))
+            if payment.currency_id != payment.company_id.currency_id:
+                raise UserError(
+                    self.env._(
+                        "Promissory notes must be in the currency of the company."
+                    )
+                )
+            if not payment.outstanding_account_id.reconcile:
+                raise UserError(
+                    self.env._(
+                        "The payment method of the journal %s needs an outstanding "
+                        "receipts account that allows reconciliation: it is the "
+                        "account of the notes in portfolio.",
+                        payment.journal_id.display_name,
+                    )
+                )
+
+    def action_post(self):
+        notes = self.filtered("is_promissory_note")
+        notes._check_promissory_note()
+        result = super().action_post()
+        self.env["account.promissory.note"].create(
+            [
+                {"payment_id": payment.id, "company_id": payment.company_id.id}
+                for payment in notes
+                if not payment.promissory_note_ids
+            ]
+        )
+        return result
+
+    def write(self, vals):
+        if "promissory_note_date_due" in vals:
+            new_date = fields.Date.to_date(vals["promissory_note_date_due"])
+            for payment in self.filtered("promissory_note_ids"):
+                if payment.promissory_note_date_due == new_date:
+                    continue
+                if not new_date:
+                    raise UserError(
+                        self.env._("Set the due date of the promissory note.")
+                    )
+                note = payment.promissory_note_ids
+                if note.state not in ("draft", "portfolio", "cancel"):
+                    raise UserError(
+                        self.env._(
+                            "The due date of the note %s can only be changed while "
+                            "it is in portfolio.",
+                            note.display_name,
+                        )
+                    )
+                payment._seek_for_lines()[0].date_maturity = new_date
+        return super().write(vals)
+
+    def _get_trigger_fields_to_synchronize(self):
+        return (
+            *super()._get_trigger_fields_to_synchronize(),
+            "promissory_note_date_due",
+        )
+
+    def _prepare_move_liquidity_lines(self, default_values):
+        vals_list = super()._prepare_move_liquidity_lines(default_values)
+        if self.is_promissory_note and self.promissory_note_date_due:
+            for vals in vals_list:
+                vals["date_maturity"] = self.promissory_note_date_due
+        return vals_list
+
+    def action_open_promissory_note(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.act_window",
+            "res_model": "account.promissory.note",
+            "res_id": self.promissory_note_ids.id,
+            "view_mode": "form",
+        }

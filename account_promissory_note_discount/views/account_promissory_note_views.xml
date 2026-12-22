@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 LyBe Creators - Hugo Montoto <hugo.montoto@gmail.com>
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="view_promissory_note_list" model="ir.ui.view">
+        <field name="model">account.promissory.note</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancel'" decoration-danger="settlement_error">
+                <header>
+                    <button name="action_create_discount" type="object" string="Discount" />
+                    <button name="action_open_collect" type="object" string="Register Collection" />
+                </header>
+                <field name="settlement_error" column_invisible="True" />
+                <field name="currency_id" column_invisible="True" />
+                <field name="name" />
+                <field name="partner_id" />
+                <field name="date_received" optional="hide" />
+                <field name="date_due" />
+                <field name="date_settlement" optional="hide" />
+                <field name="bank_journal_id" optional="show" />
+                <field name="discount_id" optional="hide" />
+                <field name="amount" sum="Total" />
+                <field name="unpaid_residual" sum="Total" optional="hide" />
+                <field name="company_id" groups="base.group_multi_company" optional="hide" />
+                <field
+                    name="state"
+                    widget="badge"
+                    decoration-info="state == 'portfolio'"
+                    decoration-warning="state == 'discounted'"
+                    decoration-success="state == 'collected'"
+                    decoration-danger="state == 'unpaid'"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_promissory_note_form" model="ir.ui.view">
+        <field name="model">account.promissory.note</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                        name="action_create_discount"
+                        type="object"
+                        string="Discount"
+                        class="btn-primary"
+                        invisible="not id or state != 'portfolio'"
+                    />
+                    <button
+                        name="action_open_collect"
+                        type="object"
+                        string="Register Collection"
+                        invisible="not id or state != 'portfolio'"
+                    />
+                    <button
+                        name="action_settle"
+                        type="object"
+                        string="Mark as Collected"
+                        invisible="state != 'discounted'"
+                        confirm="The debt with the bank will be cancelled now, without waiting for the grace days. Continue?"
+                    />
+                    <button
+                        name="action_open_return"
+                        type="object"
+                        string="Unpaid"
+                        invisible="not id or state not in ('portfolio', 'discounted', 'collected')"
+                    />
+                    <button
+                        name="action_undo"
+                        type="object"
+                        string="Undo Last Step"
+                        invisible="not (collection_move_id or settlement_move_id or return_move_id)"
+                        confirm="The last entry of this note will be cancelled. Continue?"
+                    />
+                    <field name="state" widget="statusbar" statusbar_visible="portfolio,discounted,collected" />
+                </header>
+                <div class="alert alert-danger mb-0" role="alert" invisible="not settlement_error">
+                    The maturity could not be booked:
+                    <field name="settlement_error" />
+                </div>
+                <sheet>
+                    <field name="payment_id" invisible="1" />
+                    <field name="currency_id" invisible="1" />
+                    <field name="collection_move_id" invisible="1" />
+                    <field name="settlement_move_id" invisible="1" />
+                    <field name="return_move_id" invisible="1" />
+                    <div class="oe_button_box" name="button_box">
+                        <button
+                            name="action_open_moves"
+                            type="object"
+                            string="Journal Entries"
+                            icon="fa-bars"
+                            class="oe_stat_button"
+                            groups="account.group_account_readonly"
+                            invisible="not id"
+                        />
+                    </div>
+                    <div class="oe_title">
+                        <label for="name" />
+                        <h1><field name="name" readonly="payment_id" /></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id" readonly="payment_id or state not in (False, 'portfolio')" />
+                            <field name="amount" readonly="payment_id or state not in (False, 'portfolio')" />
+                            <field name="date_received" readonly="payment_id" />
+                            <field name="date_due" readonly="payment_id or state not in (False, 'portfolio')" />
+                            <field name="date_settlement" invisible="state != 'discounted'" />
+                            <field name="payment_id" invisible="not payment_id" />
+                            <field name="opening_state" invisible="payment_id" readonly="id" />
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" readonly="id" />
+                            <field
+                                name="bank_journal_id"
+                                options="{'no_create': True}"
+                                readonly="id and state != 'portfolio'"
+                                required="not payment_id and opening_state == 'discounted'"
+                            />
+                            <field name="discount_id" invisible="not discount_id" />
+                            <field name="interest_amount" invisible="not discount_id" readonly="1" />
+                            <field name="commission_amount" invisible="not discount_id" readonly="1" />
+                            <field name="unpaid_residual" invisible="state != 'unpaid'" />
+                            <field name="fee_invoice_id" invisible="not fee_invoice_id" />
+                        </group>
+                    </group>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+
+    <record id="view_promissory_note_search" model="ir.ui.view">
+        <field name="model">account.promissory.note</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="partner_id" operator="child_of" />
+                <field name="bank_journal_id" />
+                <field name="discount_id" />
+                <filter name="portfolio" string="In Portfolio" domain="[('state', '=', 'portfolio')]" />
+                <filter name="discounted" string="Discounted" domain="[('state', '=', 'discounted')]" />
+                <filter name="collected" string="Collected" domain="[('state', '=', 'collected')]" />
+                <filter name="unpaid" string="Unpaid" domain="[('state', '=', 'unpaid')]" />
+                <separator />
+                <filter name="overdue" string="Overdue in Portfolio" domain="[('state', '=', 'portfolio'), ('date_due', '&lt;', 'today')]" />
+                <filter name="pending_customer" string="Pending from Customer" domain="[('unpaid_residual', '&gt;', 0)]" />
+                <filter name="with_error" string="Maturity with Errors" domain="[('settlement_error', '!=', False)]" />
+                <separator />
+                <filter name="filter_date_due" string="Due Date" date="date_due" />
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}" />
+                    <filter name="group_bank" string="Bank" context="{'group_by': 'bank_journal_id'}" />
+                    <filter name="group_partner" string="Customer" context="{'group_by': 'partner_id'}" />
+                    <filter name="group_date_due" string="Due Date" context="{'group_by': 'date_due:month'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_promissory_note_pivot" model="ir.ui.view">
+        <field name="model">account.promissory.note</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="bank_journal_id" type="row" />
+                <field name="date_due" interval="month" type="col" />
+                <field name="amount" type="measure" />
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_promissory_note" model="ir.actions.act_window">
+        <field name="name">Promissory Notes</field>
+        <field name="res_model">account.promissory.note</field>
+        <field name="view_mode">list,form,pivot</field>
+        <field name="context">{'search_default_portfolio': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No promissory notes</p>
+            <p>
+                They are created when a customer payment is registered in a promissory
+                notes journal. Enter by hand only those that were already alive before
+                using this module.
+            </p>
+        </field>
+    </record>
+
+    <record id="action_promissory_note_risk" model="ir.actions.act_window">
+        <field name="name">Outstanding Risk by Bank</field>
+        <field name="res_model">account.promissory.note</field>
+        <field name="view_mode">list,pivot,form</field>
+        <field name="context">{'search_default_discounted': 1, 'search_default_group_bank': 1, 'create': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No outstanding risk</p>
+            <p>Discounted notes that the bank could still return unpaid.</p>
+        </field>
+    </record>
+</odoo>

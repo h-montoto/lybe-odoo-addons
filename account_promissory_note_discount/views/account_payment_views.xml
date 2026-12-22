@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 LyBe Creators - Hugo Montoto <hugo.montoto@gmail.com>
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="view_account_payment_form" model="ir.ui.view">
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <field name="promissory_note_ids" invisible="1" />
+                <button
+                    name="action_open_promissory_note"
+                    type="object"
+                    string="Promissory Note"
+                    icon="fa-file-text-o"
+                    class="oe_stat_button"
+                    invisible="not promissory_note_ids"
+                />
+            </xpath>
+            <field name="memo" position="after">
+                <field name="is_promissory_note" invisible="1" />
+                <field name="promissory_note_number" invisible="not is_promissory_note" />
+                <field
+                    name="promissory_note_date_due"
+                    string="Due Date"
+                    invisible="not is_promissory_note"
+                    required="is_promissory_note"
+                />
+            </field>
+        </field>
+    </record>
+</odoo>
