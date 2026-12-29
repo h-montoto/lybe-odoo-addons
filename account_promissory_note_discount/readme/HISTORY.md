@@ -1,3 +1,7 @@
+## 19.0.1.1.1 (2026-12-29)
+
+- Offer the next months and the next year in the due date filter.
+
 ## 19.0.1.1.0 (2026-12-22)
 
 - Type of note, so that other modules can manage other effects, such as direct

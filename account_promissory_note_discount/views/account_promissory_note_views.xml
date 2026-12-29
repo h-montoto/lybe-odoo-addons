@@ -149,7 +149,15 @@
                 <filter name="pending_customer" string="Pending from Customer" domain="[('unpaid_residual', '&gt;', 0)]" />
                 <filter name="with_error" string="Maturity with Errors" domain="[('settlement_error', '!=', False)]" />
                 <separator />
-                <filter name="filter_date_due" string="Due Date" date="date_due" />
+                <!-- By default Odoo only offers past months, and notes are due in the future -->
+                <filter
+                    name="filter_date_due"
+                    string="Due Date"
+                    date="date_due"
+                    start_month="-2"
+                    end_month="6"
+                    end_year="1"
+                />
                 <group>
                     <filter name="group_type" string="Type" context="{'group_by': 'note_type'}" />
                     <filter name="group_state" string="Status" context="{'group_by': 'state'}" />

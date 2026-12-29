@@ -1,6 +1,7 @@
 # Copyright 2026 LyBe Creators - Hugo Montoto <hugo.montoto@gmail.com>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 from freezegun import freeze_time
+from lxml import etree
 
 from odoo import Command
 from odoo.exceptions import AccessError, UserError, ValidationError
@@ -534,6 +535,15 @@ class TestPromissoryNote(PromissoryNoteCommon):
         self.assertEqual(
             self.env["account.move"].search(action["domain"]), note.payment_id.move_id
         )
+
+    def test_due_date_filter_offers_the_future(self):
+        """By default Odoo only offers the current period and the previous ones."""
+        view = self.env["account.promissory.note"].get_view(view_type="search")
+        date_filter = etree.fromstring(view["arch"]).find(
+            ".//filter[@name='filter_date_due']"
+        )
+        self.assertGreaterEqual(int(date_filter.get("end_month", 0)), 6)
+        self.assertGreaterEqual(int(date_filter.get("end_year", 0)), 1)
 
     # Types of note -----------------------------------------------------
 
