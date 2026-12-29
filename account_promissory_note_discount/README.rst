@@ -67,9 +67,11 @@ Configuration
    to invoice the return fees. With the Spanish chart, the accounts
    4310, 4311, 4315, 6653 and 626 are proposed when the module is
    installed.
-2. In the journal of the notes, check *Promissory Notes Portfolio* and
-   set, in its incoming payment method, an outstanding receipts account
-   that allows reconciliation (4310 in Spain).
+2. In the journal of the notes, check *Promissory Notes Portfolio*. Its
+   incoming payment methods take the portfolio account of the settings
+   as their outstanding receipts account. If they already had one it is
+   kept, and another one can be chosen: it must allow reconciliation and
+   be different from the account of the invoices.
 3. In the journal of each bank set:
 
    - *Discounted Notes Debt Account*: debt with that bank (5208 in
@@ -121,6 +123,14 @@ Known issues / Roadmap
 
 Changelog
 =========
+
+19.0.1.2.0 (2026-12-29)
+-----------------------
+
+- Set the outstanding receipts account of the payment methods when a
+  journal is marked as a promissory notes portfolio.
+- Allow choosing receivable accounts in those payment methods, and
+  reject the account of the invoices.
 
 19.0.1.1.1 (2026-12-29)
 -----------------------

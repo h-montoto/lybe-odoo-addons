@@ -67,6 +67,17 @@ class AccountPayment(models.Model):
                         payment.journal_id.display_name,
                     )
                 )
+            if payment.outstanding_account_id == payment.destination_account_id:
+                raise UserError(
+                    self.env._(
+                        "The account %(account)s is the one of the invoices of the "
+                        "customer. Set another outstanding receipts account in the "
+                        "payment method of the journal %(journal)s: otherwise the "
+                        "note would not be told apart from the unpaid invoices.",
+                        account=payment.outstanding_account_id.display_name,
+                        journal=payment.journal_id.display_name,
+                    )
+                )
 
     def action_post(self):
         notes = self.filtered("is_promissory_note")

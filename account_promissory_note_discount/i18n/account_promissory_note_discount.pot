@@ -959,7 +959,9 @@ msgstr ""
 #: model:ir.model.fields,help:account_promissory_note_discount.field_account_journal__is_promissory_note_journal
 msgid ""
 "The customer payments registered in this journal are promissory notes kept "
-"in portfolio until they are discounted or collected."
+"in portfolio until they are discounted or collected. If its payment methods "
+"have no outstanding receipts account, they take the portfolio account of the "
+"company."
 msgstr ""
 
 #. module: account_promissory_note_discount
@@ -1209,4 +1211,29 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_promissory_note_discount/models/account_promissory_note.py:0
 msgid "id"
+msgstr ""
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_payment.py:0
+msgid ""
+"The account %(account)s is the one of the invoices of the customer. Set "
+"another outstanding receipts account in the payment method of the journal "
+"%(journal)s: otherwise the note would not be told apart from the unpaid "
+"invoices."
+msgstr ""
+
+#. module: account_promissory_note_discount
+#: model:ir.model,name:account_promissory_note_discount.model_account_payment_method_line
+msgid "Payment Methods"
+msgstr ""
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_payment_method_line__is_portfolio_line
+msgid "Is Portfolio Line"
+msgstr ""
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,help:account_promissory_note_discount.field_account_payment_method_line__is_portfolio_line
+msgid "Its payments create a note kept in portfolio."
 msgstr ""

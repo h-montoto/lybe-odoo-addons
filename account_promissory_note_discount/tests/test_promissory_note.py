@@ -98,6 +98,45 @@ class TestPromissoryNote(PromissoryNoteCommon):
         with self.assertRaisesRegex(UserError, "outstanding"):
             self._create_note()
 
+    def test_reception_rejects_the_account_of_the_invoices(self):
+        """The debt would leave the account and come back to it."""
+        self.note_journal.inbound_payment_method_line_ids.payment_account_id = (
+            self.partner_a.property_account_receivable_id
+        )
+        with self.assertRaisesRegex(UserError, "invoices of the customer"):
+            self._create_note()
+
+    def test_portfolio_journal_takes_the_portfolio_account(self):
+        journal = self.env["account.journal"].create(
+            {"name": "New bank", "code": "NEWB", "type": "bank"}
+        )
+        lines = journal.inbound_payment_method_line_ids
+        outbound = journal.outbound_payment_method_line_ids
+        self.assertFalse(lines.payment_account_id)
+        self.assertFalse(any(lines.mapped("is_portfolio_line")))
+        journal.is_promissory_note_journal = True
+        self.assertEqual(lines.payment_account_id, self.portfolio)
+        self.assertTrue(all(lines.mapped("is_portfolio_line")))
+        self.assertFalse(any(outbound.mapped("is_portfolio_line")))
+        self.assertFalse(outbound.payment_account_id)
+
+    def test_portfolio_journal_keeps_its_account(self):
+        account = self.portfolio.copy({"name": "Other portfolio"})
+        lines = self.note_journal.inbound_payment_method_line_ids
+        self.note_journal.is_promissory_note_journal = False
+        lines.payment_account_id = account
+        self.note_journal.is_promissory_note_journal = True
+        self.assertEqual(lines.payment_account_id, account)
+
+    def test_portfolio_journal_created_through_the_form(self):
+        """Only the portfolio journals offer the receivable accounts."""
+        with Form(self.env["account.journal"]) as form:
+            form.name = "Notes"
+            form.type = "bank"
+            form.is_promissory_note_journal = True
+        lines = form.record.inbound_payment_method_line_ids
+        self.assertEqual(lines.payment_account_id, self.portfolio)
+
     def test_ordinary_payment_has_no_note(self):
         payment = self.env["account.payment"].create(
             {
