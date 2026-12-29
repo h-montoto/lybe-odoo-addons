@@ -1,3 +1,10 @@
+## 19.0.1.1.0 (2026-12-22)
+
+- Type of note, so that other modules can manage other effects, such as direct
+  debit receipts, in the same portfolio and in the same risk by bank.
+- Fix the due date missing when registering at once the notes of several customers.
+- Grace days, discounted account and interest account can depend on the type.
+
 ## 19.0.1.0.0 (2026-12-22)
 
 - Initial version.

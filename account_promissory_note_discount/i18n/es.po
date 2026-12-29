@@ -19,7 +19,7 @@ msgstr ""
 #. module: account_promissory_note_discount
 #: model:ir.model.constraint,message:account_promissory_note_discount.constraint_account_promissory_note_payment_uniq
 msgid "A payment can only have one promissory note."
-msgstr "Un cobro solo puede tener un pagaré."
+msgstr "Un cobro solo puede tener un efecto."
 
 #. module: account_promissory_note_discount
 #: model:ir.model.fields,help:account_promissory_note_discount.field_account_journal__promissory_note_bridge_account_id
@@ -73,7 +73,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/account_promissory_note_discount/models/account_promissory_note_discount.py:0
 msgid "Add at least one promissory note."
-msgstr "Añada al menos un pagaré."
+msgstr "Añada al menos un efecto."
 
 #. module: account_promissory_note_discount
 #: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__amount
@@ -111,7 +111,7 @@ msgstr "Cuenta de comisiones bancarias"
 #. module: account_promissory_note_discount
 #: model:ir.model.fields,help:account_promissory_note_discount.field_account_promissory_note__bank_journal_id
 msgid "Bank where the note has been discounted or presented for collection."
-msgstr "Banco en el que se ha descontado o presentado al cobro el pagaré."
+msgstr "Banco en el que se ha descontado o presentado al cobro el efecto."
 
 #. module: account_promissory_note_discount
 #: model:ir.model.fields.selection,name:account_promissory_note_discount.selection__account_promissory_note__state__cancel
@@ -121,7 +121,7 @@ msgstr "Cancelado"
 #. module: account_promissory_note_discount
 #: model:ir.model,name:account_promissory_note_discount.model_account_promissory_note_collect
 msgid "Collect Promissory Notes"
-msgstr "Cobrar pagarés"
+msgstr "Cobrar efectos"
 
 #. module: account_promissory_note_discount
 #: model:ir.model.fields.selection,name:account_promissory_note_discount.selection__account_promissory_note__state__collected
@@ -216,7 +216,7 @@ msgstr "Fecha"
 msgid ""
 "Days after the due date before a discounted note is considered collected."
 msgstr ""
-"Días tras el vencimiento antes de dar por cobrado un pagaré descontado."
+"Días tras el vencimiento antes de dar por cobrado un efecto descontado."
 
 #. module: account_promissory_note_discount
 #: model:ir.model.fields,help:account_promissory_note_discount.field_res_company__promissory_note_grace_days
@@ -225,7 +225,7 @@ msgid ""
 "Days to wait after the due date before a discounted note is considered "
 "collected."
 msgstr ""
-"Días de espera tras el vencimiento antes de dar por cobrado un pagaré "
+"Días de espera tras el vencimiento antes de dar por cobrado un efecto "
 "descontado."
 
 #. module: account_promissory_note_discount
@@ -236,12 +236,12 @@ msgstr "Cuenta de deuda"
 #. module: account_promissory_note_discount
 #: model:ir.model.fields,help:account_promissory_note_discount.field_account_journal__promissory_note_debt_account_id
 msgid "Debt with this bank for the notes it has discounted."
-msgstr "Deuda con este banco por los pagarés que ha descontado."
+msgstr "Deuda con este banco por los efectos que ha descontado."
 
 #. module: account_promissory_note_discount
 #: model:ir.model.fields.selection,name:account_promissory_note_discount.selection__account_promissory_note_discount__charge_mode__note
 msgid "Detailed by note"
-msgstr "Detallados por pagaré"
+msgstr "Detallados por efecto"
 
 #. module: account_promissory_note_discount
 #: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_collect_form
@@ -309,23 +309,23 @@ msgstr "Cuenta de efectos descontados"
 #: model:ir.model.fields,field_description:account_promissory_note_discount.field_res_company__promissory_note_discounted_account_id
 #: model:ir.model.fields,field_description:account_promissory_note_discount.field_res_config_settings__promissory_note_discounted_account_id
 msgid "Discounted Notes Account"
-msgstr "Cuenta de pagarés descontados"
+msgstr "Cuenta de efectos descontados"
 
 #. module: account_promissory_note_discount
 #: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_journal__promissory_note_debt_account_id
 msgid "Discounted Notes Debt Account"
-msgstr "Cuenta de deuda por pagarés descontados"
+msgstr "Cuenta de deuda por efectos descontados"
 
 #. module: account_promissory_note_discount
 #. odoo-python
 #: code:addons/account_promissory_note_discount/models/account_promissory_note.py:0
 msgid "Discounted note collected by the bank"
-msgstr "Pagaré descontado cobrado por el banco"
+msgstr "Efecto descontado cobrado por el banco"
 
 #. module: account_promissory_note_discount
 #: model_terms:ir.actions.act_window,help:account_promissory_note_discount.action_promissory_note_risk
 msgid "Discounted notes that the bank could still return unpaid."
-msgstr "Pagarés descontados que el banco todavía podría devolver impagados."
+msgstr "Efectos descontados que el banco todavía podría devolver impagados."
 
 #. module: account_promissory_note_discount
 #: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_journal__display_name
@@ -598,7 +598,7 @@ msgstr "No hay riesgo vivo"
 #. module: account_promissory_note_discount
 #: model_terms:ir.actions.act_window,help:account_promissory_note_discount.action_promissory_note
 msgid "No promissory notes"
-msgstr "No hay pagarés"
+msgstr "No hay efectos"
 
 #. module: account_promissory_note_discount
 #: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__amount_total
@@ -609,19 +609,19 @@ msgstr "Nominal"
 #. odoo-python
 #: code:addons/account_promissory_note_discount/models/account_promissory_note.py:0
 msgid "Note collected"
-msgstr "Pagaré cobrado"
+msgstr "Efecto cobrado"
 
 #. module: account_promissory_note_discount
 #. odoo-python
 #: code:addons/account_promissory_note_discount/models/account_promissory_note_discount.py:0
 msgid "Notes discounted"
-msgstr "Pagarés descontados"
+msgstr "Efectos descontados"
 
 #. module: account_promissory_note_discount
 #: model:ir.model.fields,field_description:account_promissory_note_discount.field_res_company__promissory_note_portfolio_account_id
 #: model:ir.model.fields,field_description:account_promissory_note_discount.field_res_config_settings__promissory_note_portfolio_account_id
 msgid "Notes in Portfolio Account"
-msgstr "Cuenta de pagarés en cartera"
+msgstr "Cuenta de efectos en cartera"
 
 #. module: account_promissory_note_discount
 #: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__name
@@ -670,7 +670,7 @@ msgstr "Vencidos en cartera"
 #. module: account_promissory_note_discount
 #: model:ir.model.fields,help:account_promissory_note_discount.field_account_promissory_note__unpaid_residual
 msgid "Part of an unpaid note that the customer still owes."
-msgstr "Parte de un pagaré impagado que el cliente todavía debe."
+msgstr "Parte de un efecto impagado que el cliente todavía debe."
 
 #. module: account_promissory_note_discount
 #: model:ir.model,name:account_promissory_note_discount.model_account_payment_register
@@ -714,13 +714,14 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_payment__promissory_note_ids
 #: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_return__note_id
 #: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_account_payment_form
+#: model:ir.model.fields.selection,name:account_promissory_note_discount.selection__account_promissory_note__note_type__promissory_note
 msgid "Promissory Note"
 msgstr "Pagaré"
 
 #. module: account_promissory_note_discount
 #: model:ir.model,name:account_promissory_note_discount.model_account_promissory_note_discount
 msgid "Promissory Note Discount Remittance"
-msgstr "Remesa de descuento de pagarés"
+msgstr "Remesa de descuento de efectos"
 
 #. module: account_promissory_note_discount
 #: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_payment__promissory_note_date_due
@@ -732,7 +733,7 @@ msgstr "Vencimiento del pagaré"
 #: model:ir.model.fields,field_description:account_promissory_note_discount.field_res_company__promissory_note_grace_days
 #: model:ir.model.fields,field_description:account_promissory_note_discount.field_res_config_settings__promissory_note_grace_days
 msgid "Promissory Note Grace Days"
-msgstr "Días de margen de los pagarés"
+msgstr "Días de margen de los efectos"
 
 #. module: account_promissory_note_discount
 #: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_payment__promissory_note_number
@@ -749,18 +750,18 @@ msgstr "Número de pagaré"
 #: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_account_journal_form
 #: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_discount_form
 msgid "Promissory Notes"
-msgstr "Pagarés"
+msgstr "Efectos comerciales"
 
 #. module: account_promissory_note_discount
 #: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_journal__promissory_note_bridge_account_id
 msgid "Promissory Notes Bridge Account"
-msgstr "Cuenta puente de pagarés"
+msgstr "Cuenta puente de efectos"
 
 #. module: account_promissory_note_discount
 #: model:ir.model.fields,field_description:account_promissory_note_discount.field_res_company__promissory_note_journal_id
 #: model:ir.model.fields,field_description:account_promissory_note_discount.field_res_config_settings__promissory_note_journal_id
 msgid "Promissory Notes Journal"
-msgstr "Diario de pagarés"
+msgstr "Diario de efectos"
 
 #. module: account_promissory_note_discount
 #: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_journal__is_promissory_note_journal
@@ -770,13 +771,13 @@ msgstr "Cartera de pagarés"
 #. module: account_promissory_note_discount
 #: model:ir.actions.server,name:account_promissory_note_discount.ir_cron_settle_promissory_notes_ir_actions_server
 msgid "Promissory Notes: settle the discounted notes due"
-msgstr "Pagarés: contabilizar el vencimiento de los descontados"
+msgstr "Efectos: contabilizar el vencimiento de los descontados"
 
 #. module: account_promissory_note_discount
 #. odoo-python
 #: code:addons/account_promissory_note_discount/models/account_payment.py:0
 msgid "Promissory notes must be in the currency of the company."
-msgstr "Los pagarés deben estar en la moneda de la compañía."
+msgstr "Los efectos deben estar en la moneda de la compañía."
 
 #. module: account_promissory_note_discount
 #: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__date_received
@@ -830,7 +831,7 @@ msgstr "Gastos de devolución"
 #. module: account_promissory_note_discount
 #: model:ir.model,name:account_promissory_note_discount.model_account_promissory_note_return
 msgid "Return Unpaid Promissory Note"
-msgstr "Devolver pagaré impagado"
+msgstr "Devolver efecto impagado"
 
 #. module: account_promissory_note_discount
 #. odoo-python
@@ -843,7 +844,7 @@ msgstr "Gastos de devolución"
 #. odoo-python
 #: code:addons/account_promissory_note_discount/wizards/account_promissory_note_return.py:0
 msgid "Return fees of the promissory note %s"
-msgstr "Gastos de devolución del pagaré %s"
+msgstr "Gastos de devolución del efecto %s"
 
 #. module: account_promissory_note_discount
 #: model:ir.ui.menu,name:account_promissory_note_discount.menu_promissory_note_risk
@@ -861,25 +862,25 @@ msgstr ""
 #: code:addons/account_promissory_note_discount/models/account_promissory_note.py:0
 #: code:addons/account_promissory_note_discount/wizards/account_promissory_note_collect.py:0
 msgid "Select notes of a single company."
-msgstr "Seleccione pagarés de una sola compañía."
+msgstr "Seleccione efectos de una sola compañía."
 
 #. module: account_promissory_note_discount
 #. odoo-python
 #: code:addons/account_promissory_note_discount/models/account_promissory_note.py:0
 msgid "Set the bank that discounted the note %s."
-msgstr "Indique el banco que descontó el pagaré %s."
+msgstr "Indique el banco que descontó el efecto %s."
 
 #. module: account_promissory_note_discount
 #. odoo-python
 #: code:addons/account_promissory_note_discount/models/account_promissory_note_discount.py:0
 msgid "Set the bank that discounts the notes."
-msgstr "Indique el banco que descuenta los pagarés."
+msgstr "Indique el banco que descuenta los efectos."
 
 #. module: account_promissory_note_discount
 #. odoo-python
 #: code:addons/account_promissory_note_discount/models/account_promissory_note.py:0
 msgid "Set the bank that returns the note."
-msgstr "Indique el banco que devuelve el pagaré."
+msgstr "Indique el banco que devuelve el efecto."
 
 #. module: account_promissory_note_discount
 #. odoo-python
@@ -938,19 +939,19 @@ msgid ""
 "Status of a note that was already alive when it was entered by hand. No "
 "entry is created: its balance must be in the opening entries."
 msgstr ""
-"Situación de un pagaré que ya estaba vivo al introducirlo a mano. No se crea"
+"Situación de un efecto que ya estaba vivo al introducirlo a mano. No se crea"
 " ningún asiento: su saldo debe estar en los asientos de apertura."
 
 #. module: account_promissory_note_discount
 #: model:ir.model.constraint,message:account_promissory_note_discount.constraint_account_promissory_note_amount_positive
 msgid "The amount of a promissory note must be positive."
-msgstr "El importe de un pagaré debe ser positivo."
+msgstr "El importe de un efecto debe ser positivo."
 
 #. module: account_promissory_note_discount
 #. odoo-python
 #: code:addons/account_promissory_note_discount/models/account_promissory_note_discount.py:0
 msgid "The bank charges cannot exceed the amount of the notes."
-msgstr "Los gastos del banco no pueden superar el importe de los pagarés."
+msgstr "Los gastos del banco no pueden superar el importe de los efectos."
 
 #. module: account_promissory_note_discount
 #: model:ir.model.fields,help:account_promissory_note_discount.field_account_journal__is_promissory_note_journal
@@ -982,7 +983,7 @@ msgid ""
 "The discount entry will be cancelled and the notes will return to the "
 "portfolio. Continue?"
 msgstr ""
-"Se cancelará el asiento de descuento y los pagarés volverán a cartera. "
+"Se cancelará el asiento de descuento y los efectos volverán a cartera. "
 "¿Continuar?"
 
 #. module: account_promissory_note_discount
@@ -991,7 +992,7 @@ msgstr ""
 msgid ""
 "The due date of the note %s can only be changed while it is in portfolio."
 msgstr ""
-"El vencimiento del pagaré %s solo se puede cambiar mientras está en cartera."
+"El vencimiento del efecto %s solo se puede cambiar mientras está en cartera."
 
 #. module: account_promissory_note_discount
 #. odoo-python
@@ -1008,7 +1009,7 @@ msgstr "Los intereses y la comisión no pueden ser negativos."
 #. module: account_promissory_note_discount
 #: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_form
 msgid "The last entry of this note will be cancelled. Continue?"
-msgstr "Se cancelará el último asiento de este pagaré. ¿Continuar?"
+msgstr "Se cancelará el último asiento de este efecto. ¿Continuar?"
 
 #. module: account_promissory_note_discount
 #: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_form
@@ -1019,43 +1020,43 @@ msgstr "No se ha podido contabilizar el vencimiento:"
 #. odoo-python
 #: code:addons/account_promissory_note_discount/wizards/account_promissory_note_return.py:0
 msgid "The note %(note)s must be returned by the bank %(bank)s."
-msgstr "El pagaré %(note)s debe devolverlo el banco %(bank)s."
+msgstr "El efecto %(note)s debe devolverlo el banco %(bank)s."
 
 #. module: account_promissory_note_discount
 #. odoo-python
 #: code:addons/account_promissory_note_discount/models/account_promissory_note.py:0
 msgid "The note %s already has entries. Undo them before changing it."
-msgstr "El pagaré %s ya tiene asientos. Deshágalos antes de modificarlo."
+msgstr "El efecto %s ya tiene asientos. Deshágalos antes de modificarlo."
 
 #. module: account_promissory_note_discount
 #. odoo-python
 #: code:addons/account_promissory_note_discount/models/account_promissory_note.py:0
 msgid "The note %s already has entries. Undo them before deleting it."
-msgstr "El pagaré %s ya tiene asientos. Deshágalos antes de eliminarlo."
+msgstr "El efecto %s ya tiene asientos. Deshágalos antes de eliminarlo."
 
 #. module: account_promissory_note_discount
 #. odoo-python
 #: code:addons/account_promissory_note_discount/models/account_promissory_note.py:0
 msgid "The note %s comes from a payment. Cancel the payment instead."
-msgstr "El pagaré %s procede de un cobro. Cancele el cobro en su lugar."
+msgstr "El efecto %s procede de un cobro. Cancele el cobro en su lugar."
 
 #. module: account_promissory_note_discount
 #. odoo-python
 #: code:addons/account_promissory_note_discount/models/account_promissory_note.py:0
 msgid "The note %s has nothing to undo."
-msgstr "El pagaré %s no tiene nada que deshacer."
+msgstr "El efecto %s no tiene nada que deshacer."
 
 #. module: account_promissory_note_discount
 #. odoo-python
 #: code:addons/account_promissory_note_discount/models/account_promissory_note_discount.py:0
 msgid "The note %s is already due on the date of the discount."
-msgstr "El pagaré %s ya ha vencido en la fecha del descuento."
+msgstr "El efecto %s ya ha vencido en la fecha del descuento."
 
 #. module: account_promissory_note_discount
 #. odoo-python
 #: code:addons/account_promissory_note_discount/models/account_promissory_note.py:0
 msgid "The note %s is not due yet."
-msgstr "El pagaré %s todavía no ha vencido."
+msgstr "El efecto %s todavía no ha vencido."
 
 #. module: account_promissory_note_discount
 #. odoo-python
@@ -1065,7 +1066,7 @@ msgid ""
 "that allows reconciliation: it is the account of the notes in portfolio."
 msgstr ""
 "El método de pago del diario %s necesita una cuenta de cobros pendientes que"
-" permita la conciliación: es la cuenta de los pagarés en cartera."
+" permita la conciliación: es la cuenta de los efectos en cartera."
 
 #. module: account_promissory_note_discount
 #. odoo-python
@@ -1100,8 +1101,8 @@ msgid ""
 "This entry belongs to the promissory note %(note)s. Undo the operation from "
 "the note or from its discount remittance."
 msgstr ""
-"Este asiento pertenece al pagaré %(note)s. Deshaga la operación desde el "
-"pagaré o desde su remesa de descuento."
+"Este asiento pertenece al efecto %(note)s. Deshaga la operación desde el "
+"efecto o desde su remesa de descuento."
 
 #. module: account_promissory_note_discount
 #. odoo-python
@@ -1110,7 +1111,7 @@ msgid ""
 "This operation is not possible on the note %(note)s: its status is "
 "'%(state)s'."
 msgstr ""
-"Esta operación no es posible en el pagaré %(note)s: su estado es "
+"Esta operación no es posible en el efecto %(note)s: su estado es "
 "«%(state)s»."
 
 #. module: account_promissory_note_discount
@@ -1171,13 +1172,13 @@ msgstr "Asiento de impago"
 #: model:ir.model.fields,field_description:account_promissory_note_discount.field_res_company__promissory_note_unpaid_account_id
 #: model:ir.model.fields,field_description:account_promissory_note_discount.field_res_config_settings__promissory_note_unpaid_account_id
 msgid "Unpaid Notes Account"
-msgstr "Cuenta de pagarés impagados"
+msgstr "Cuenta de efectos impagados"
 
 #. module: account_promissory_note_discount
 #. odoo-python
 #: code:addons/account_promissory_note_discount/models/account_promissory_note.py:0
 msgid "Unpaid note"
-msgstr "Pagaré impagado"
+msgstr "Efecto impagado"
 
 #. module: account_promissory_note_discount
 #: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_collect_form
@@ -1185,8 +1186,8 @@ msgid ""
 "Use it for the notes that were not discounted. If the bank statement\n"
 "                    is in Odoo, you can also reconcile it directly with the note."
 msgstr ""
-"Úselo para los pagarés que no se descontaron. Si el extracto bancario está "
-"en Odoo, también puede conciliarlo directamente con el pagaré."
+"Úselo para los efectos que no se descontaron. Si el extracto bancario está "
+"en Odoo, también puede conciliarlo directamente con el efecto."
 
 #. module: account_promissory_note_discount
 #: model:ir.model.fields,help:account_promissory_note_discount.field_res_company__promissory_note_commission_account_id
@@ -1201,7 +1202,7 @@ msgid ""
 "Used only for the notes entered by hand. The notes received with a payment "
 "use the outstanding account of that payment."
 msgstr ""
-"Se usa solo para los pagarés introducidos a mano. Los recibidos con un cobro"
+"Se usa solo para los efectos introducidos a mano. Los recibidos con un cobro"
 " usan la cuenta de cobros pendientes de ese cobro."
 
 #. module: account_promissory_note_discount
@@ -1221,3 +1222,28 @@ msgstr ""
 #: code:addons/account_promissory_note_discount/models/account_promissory_note.py:0
 msgid "id"
 msgstr ""
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_promissory_note_discount.py:0
+msgid "All the notes of a remittance must be of the same type."
+msgstr "Todos los efectos de una remesa deben ser del mismo tipo."
+
+#. module: account_promissory_note_discount
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_account_payment_form
+msgid "Note"
+msgstr "Efecto"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note__note_type
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_promissory_note_discount__note_type
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_discount_search
+#: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.view_promissory_note_search
+msgid "Type"
+msgstr "Tipo"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_payment__promissory_note_type
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_payment_register__promissory_note_type
+msgid "Promissory Note Type"
+msgstr "Tipo de efecto"

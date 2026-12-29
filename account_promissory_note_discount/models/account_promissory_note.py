@@ -25,6 +25,13 @@ class AccountPromissoryNote(models.Model):
         required=True,
         precompute=True,
     )
+    note_type = fields.Selection(
+        [("promissory_note", "Promissory Note")],
+        string="Type",
+        default="promissory_note",
+        required=True,
+        index=True,
+    )
     company_id = fields.Many2one(
         "res.company",
         required=True,
@@ -205,11 +212,11 @@ class AccountPromissoryNote(models.Model):
             note.date_received = payment.date
             note.date_due = payment.promissory_note_date_due
 
-    @api.depends("date_due", "company_id.promissory_note_grace_days")
+    @api.depends("date_due", "note_type", "company_id.promissory_note_grace_days")
     def _compute_date_settlement(self):
         for note in self:
             note.date_settlement = note.date_due and note.date_due + timedelta(
-                days=note.company_id.promissory_note_grace_days
+                days=note.company_id._get_promissory_note_grace_days(note.note_type)
             )
 
     @api.depends(
@@ -274,6 +281,7 @@ class AccountPromissoryNote(models.Model):
             "company_id",
             "opening_state",
             "bank_journal_id",
+            "note_type",
         }
         if protected & set(vals) and not self.env.context.get(
             "promissory_note_operation"
@@ -315,6 +323,10 @@ class AccountPromissoryNote(models.Model):
     # ------------------------------------------------------------------
     # Helpers
     # ------------------------------------------------------------------
+
+    @api.model
+    def _get_note_types(self):
+        return self._fields["note_type"]._description_selection(self.env)
 
     def _is_value_changed(self, field_name, value):
         self.ensure_one()
@@ -441,8 +453,8 @@ class AccountPromissoryNote(models.Model):
         )
         discounted = (
             self.discount_id.discounted_account_id
-            or self.company_id._get_promissory_note_setting(
-                "promissory_note_discounted_account_id"
+            or self.company_id._get_promissory_note_type_account(
+                "promissory_note_discounted_account_id", self.note_type
             )
         )
         return debt | discounted, [
@@ -526,11 +538,16 @@ class AccountPromissoryNote(models.Model):
     def _get_notes_to_settle(self):
         today = fields.Date.context_today(self)
         notes = self.browse()
-        companies = self._read_group([("state", "=", "discounted")], ["company_id"])
-        for (company,) in companies:
-            limit = today - timedelta(days=company.promissory_note_grace_days)
+        groups = self._read_group(
+            [("state", "=", "discounted")], ["company_id", "note_type"]
+        )
+        for company, note_type in groups:
+            limit = today - timedelta(
+                days=company._get_promissory_note_grace_days(note_type)
+            )
             notes |= self.search(
                 Domain("company_id", "=", company.id)
+                & Domain("note_type", "=", note_type)
                 & Domain("state", "=", "discounted")
                 & Domain("date_due", "<=", limit)
             )

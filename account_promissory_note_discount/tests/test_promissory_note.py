@@ -66,6 +66,15 @@ class TestPromissoryNote(PromissoryNoteCommon):
             sorted(payments.promissory_note_ids.mapped("amount")), [100, 200]
         )
 
+    def test_invoices_of_several_customers(self):
+        invoices = self._create_invoice_to_pay(100) | self._create_invoice_to_pay(200)
+        other = self._create_invoice_to_pay(300).copy({"partner_id": self.partner_b.id})
+        other.write({"invoice_date": "2026-01-10", "invoice_date_due": "2026-03-15"})
+        other.action_post()
+        notes = self._register_payment(invoices | other).promissory_note_ids
+        self.assertEqual(notes.partner_id, self.partner_a | self.partner_b)
+        self.assertEqual(sorted(notes.mapped("amount")), [100, 200, 300])
+
     def test_reception_requires_due_date(self):
         with self.assertRaisesRegex(UserError, "due date"):
             self._create_note(due=False)
@@ -525,3 +534,17 @@ class TestPromissoryNote(PromissoryNoteCommon):
         self.assertEqual(
             self.env["account.move"].search(action["domain"]), note.payment_id.move_id
         )
+
+    # Types of note -----------------------------------------------------
+
+    def test_type_of_the_notes(self):
+        note = self._create_note()
+        self.assertEqual(note.note_type, "promissory_note")
+        self.assertEqual(note.payment_id.promissory_note_type, "promissory_note")
+        self.assertEqual(self._discount(note).note_type, "promissory_note")
+
+    def test_type_protected_with_entries(self):
+        note = self._create_note()
+        self._discount(note)
+        with self.assertRaisesRegex(UserError, "already has entries"):
+            note.note_type = False

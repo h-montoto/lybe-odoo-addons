@@ -11,7 +11,7 @@
                 <button
                     name="action_open_promissory_note"
                     type="object"
-                    string="Promissory Note"
+                    string="Note"
                     icon="fa-file-text-o"
                     class="oe_stat_button"
                     invisible="not promissory_note_ids"
@@ -19,7 +19,11 @@
             </xpath>
             <field name="memo" position="after">
                 <field name="is_promissory_note" invisible="1" />
-                <field name="promissory_note_number" invisible="not is_promissory_note" />
+                <field name="promissory_note_type" invisible="1" />
+                <field
+                    name="promissory_note_number"
+                    invisible="promissory_note_type != 'promissory_note'"
+                />
                 <field
                     name="promissory_note_date_due"
                     string="Due Date"

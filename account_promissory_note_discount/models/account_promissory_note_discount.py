@@ -1,7 +1,7 @@
 # Copyright 2026 LyBe Creators - Hugo Montoto <hugo.montoto@gmail.com>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 from odoo import Command, api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tools import format_date
 
 
@@ -36,6 +36,12 @@ class AccountPromissoryNoteDiscount(models.Model):
         string="Promissory Notes",
         copy=False,
         check_company=True,
+    )
+    note_type = fields.Selection(
+        selection=lambda self: self.env["account.promissory.note"]._get_note_types(),
+        string="Type",
+        compute="_compute_note_type",
+        store=True,
     )
     charge_mode = fields.Selection(
         [
@@ -105,6 +111,21 @@ class AccountPromissoryNoteDiscount(models.Model):
                 )
                 if part
             )
+
+    @api.depends("note_ids.note_type")
+    def _compute_note_type(self):
+        for discount in self:
+            discount.note_type = discount.note_ids[:1].note_type
+
+    @api.constrains("note_ids")
+    def _check_note_type(self):
+        for discount in self:
+            if len(set(discount.note_ids.mapped("note_type"))) > 1:
+                raise ValidationError(
+                    self.env._(
+                        "All the notes of a remittance must be of the same type."
+                    )
+                )
 
     @api.depends("note_ids.amount")
     def _compute_amount_total(self):
@@ -211,9 +232,14 @@ class AccountPromissoryNoteDiscount(models.Model):
                 self.env._("The bank charges cannot exceed the amount of the notes.")
             )
 
+    def _get_charge_account(self, field_name):
+        """Account of the interest or of the commission."""
+        return self.company_id._get_promissory_note_type_account(
+            field_name, self.note_type
+        )
+
     def _prepare_charge_lines(self):
         self.ensure_one()
-        company = self.company_id
         vals_list = []
         for amount, field_name, label in (
             (
@@ -228,7 +254,7 @@ class AccountPromissoryNoteDiscount(models.Model):
             ),
         ):
             if not self.currency_id.is_zero(amount):
-                account = company._get_promissory_note_setting(field_name)
+                account = self._get_charge_account(field_name)
                 vals_list.append(
                     {
                         "name": f"{label}: {self.display_name}",
@@ -255,8 +281,8 @@ class AccountPromissoryNoteDiscount(models.Model):
         bridge = self.bank_journal_id._get_promissory_note_account(
             "promissory_note_bridge_account_id"
         )
-        discounted = company._get_promissory_note_setting(
-            "promissory_note_discounted_account_id"
+        discounted = company._get_promissory_note_type_account(
+            "promissory_note_discounted_account_id", self.note_type
         )
         if self.charge_mode == "total":
             self._distribute_charges()
