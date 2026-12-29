@@ -1,3 +1,10 @@
+## 19.0.1.2.0 (2026-12-29)
+
+- Set the outstanding receipts account of the payment methods when a journal is marked
+  as a promissory notes portfolio.
+- Allow choosing receivable accounts in those payment methods, and reject the account of
+  the invoices.
+
 ## 19.0.1.1.1 (2026-12-29)
 
 - Offer the next months and the next year in the due date filter.

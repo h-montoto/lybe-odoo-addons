@@ -957,10 +957,13 @@ msgstr "Los gastos del banco no pueden superar el importe de los efectos."
 #: model:ir.model.fields,help:account_promissory_note_discount.field_account_journal__is_promissory_note_journal
 msgid ""
 "The customer payments registered in this journal are promissory notes kept "
-"in portfolio until they are discounted or collected."
+"in portfolio until they are discounted or collected. If its payment methods "
+"have no outstanding receipts account, they take the portfolio account of the "
+"company."
 msgstr ""
 "Los cobros de clientes registrados en este diario son pagarés que quedan en "
-"cartera hasta que se descuentan o se cobran."
+"cartera hasta que se descuentan o se cobran. Si sus métodos de pago no tienen "
+"cuenta de cobros pendientes, toman la cuenta de cartera de la compañía."
 
 #. module: account_promissory_note_discount
 #: model_terms:ir.ui.view,arch_db:account_promissory_note_discount.res_config_settings_view_form
@@ -1247,3 +1250,31 @@ msgstr "Tipo"
 #: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_payment_register__promissory_note_type
 msgid "Promissory Note Type"
 msgstr "Tipo de efecto"
+
+#. module: account_promissory_note_discount
+#. odoo-python
+#: code:addons/account_promissory_note_discount/models/account_payment.py:0
+msgid ""
+"The account %(account)s is the one of the invoices of the customer. Set "
+"another outstanding receipts account in the payment method of the journal "
+"%(journal)s: otherwise the note would not be told apart from the unpaid "
+"invoices."
+msgstr ""
+"La cuenta %(account)s es la de las facturas del cliente. Ponga otra cuenta de "
+"cobros pendientes en el método de pago del diario %(journal)s: si no, el "
+"efecto no se distinguiría de las facturas sin cobrar."
+
+#. module: account_promissory_note_discount
+#: model:ir.model,name:account_promissory_note_discount.model_account_payment_method_line
+msgid "Payment Methods"
+msgstr "Métodos de pago"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,field_description:account_promissory_note_discount.field_account_payment_method_line__is_portfolio_line
+msgid "Is Portfolio Line"
+msgstr "Es de cartera"
+
+#. module: account_promissory_note_discount
+#: model:ir.model.fields,help:account_promissory_note_discount.field_account_payment_method_line__is_portfolio_line
+msgid "Its payments create a note kept in portfolio."
+msgstr "Sus cobros crean un efecto que queda en cartera."
